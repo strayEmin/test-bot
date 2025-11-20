@@ -1,0 +1,13 @@
+CREATE TABLE IF NOT EXISTS tg_users  (
+    id BIGINT PRIMARY KEY,
+    is_registered BOOL DEFAULT FALSE
+);
+
+
+CREATE TABLE IF NOT EXISTS registered_users  (
+    id BIGINT PRIMARY KEY REFERENCES tg_users(id) ON DELETE CASCADE,
+    username VARCHAR(255) UNIQUE NOT NULL,
+    full_name VARCHAR(255) NOT NULL,
+    phone VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL
+);
